@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Fifi 🙃</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .bg {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255,51,102,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(102,51,255,0.12) 0%, transparent 50%),
+                        linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 50%, #0a1a1a 100%);
+            z-index: -2;
+        }
+        .glitter {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+                              radial-gradient(1px 1px at 40px 70px, #ff3366, transparent),
+                              radial-gradient(2px 2px at 80px 20px, #9933ff, transparent);
+            background-size: 180px 180px;
+            opacity: 0.2;
+            z-index: -1;
+            animation: twinkle 8s infinite alternate;
+        }
+        @keyframes twinkle { 0%,100%{opacity:0.2;} 50%{opacity:0.4;} }
+
+        .main {
+            display: block;
+            opacity: 1;
+            padding: 20px 16px 30px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #ff3366, #ffcc00, #9933ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+        .hero .sub {
+            font-size: 1rem;
+            color: #aaa;
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+        .hero .stars { font-size: 2rem; margin: 8px 0; letter-spacing: 8px; display: flex; justify-content: center; gap: 8px; }
+        .hero .stars span { animation: floatStar 4s ease-in-out infinite; }
+        .hero .stars span:nth-child(2) { animation-delay: 0.5s; }
+        .hero .stars span:nth-child(3) { animation-delay: 1s; }
+        @keyframes floatStar { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-12px) rotate(180deg);} }
+        .hero .bio {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(6px);
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ddd;
+            margin-top: 14px;
+        }
+        .hero .bio strong { color: #ffcc00; font-weight: 600; }
+        .hero .bio .highlight { color: #ff6699; font-weight: 600; }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 24px 0 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .card:active { transform: scale(0.97); }
+        .card .icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+        .card h4 { font-size: 0.9rem; color: #ffcc00; font-weight: 600; margin-bottom: 4px; }
+        .card p { font-size: 0.8rem; color: #bbb; line-height: 1.4; }
+        .card.medic { border-color: rgba(0, 204, 255, 0.15); background: rgba(0, 204, 255, 0.04); }
+        .card.medic h4 { color: #66ddff; }
+
+        .surprise {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .surprise h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            background: linear-gradient(to right, #ffcc00, #ff3366);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+        }
+        .surprise .sub {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 16px;
+        }
+        .box-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        .box {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 18px 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .box:active { transform: scale(0.95); }
+        .box .gift { font-size: 2.2rem; margin-bottom: 6px; }
+        .box .q { font-size: 0.75rem; color: #ccc; font-weight: 600; }
+        .box .hint { font-size: 0.6rem; color: #666; margin-top: 4px; }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            padding: 16px;
+        }
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-box {
+            background: linear-gradient(145deg, #1a0a1a, #0a0a1a);
+            border-radius: 18px;
+            padding: 28px 20px 20px;
+            max-width: 400px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.08);
+            transform: scale(0.85) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        .modal.active .modal-box { transform: scale(1) translateY(0); }
+        .modal-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #ff3366, #ffcc00, #9933ff);
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px; right: 14px;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .modal-close:active { transform: rotate(90deg); }
+        .modal-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            background: linear-gradient(to right, #ffcc00, #ff3366);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .modal-box .body {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ddd;
+            text-align: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .modal-box .body .highlight { color: #ffcc00; font-weight: 600; }
+
+        .footer {
+            text-align: center;
+            padding: 20px 0 10px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 10px;
+        }
+        .footer p { font-size: 0.8rem; color: #666; line-height: 1.5; }
+        .footer .sig {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: #ffcc00;
+            margin-top: 4px;
+        }
+        .footer .hearts { font-size: 2rem; letter-spacing: 12px; margin: 8px 0; }
+
+        .progress {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: rgba(255,255,255,0.06);
+            z-index: 9997;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #ff3366, #ffcc00, #9933ff);
+            transition: width 0.2s ease;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+        ::-webkit-scrollbar-thumb { background: #ff3366; border-radius: 4px; }
+
+        @media (max-width: 400px) {
+            .hero h1 { font-size: 2.2rem; }
+            .cards { gap: 8px; }
+            .card { padding: 12px 8px; }
+            .card .icon { font-size: 1.6rem; }
+            .card h4 { font-size: 0.75rem; }
+            .card p { font-size: 0.7rem; }
+            .box-grid { gap: 6px; }
+            .box { padding: 14px 6px; min-height: 100px; }
+            .box .gift { font-size: 1.8rem; }
+            .box .q { font-size: 0.65rem; }
+            .modal-box { padding: 22px 16px 16px; }
+            .modal-box h3 { font-size: 1.2rem; }
+            .modal-box .body { font-size: 0.85rem; padding: 10px; }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+    <div class="glitter"></div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div class="main">
+
+        <div class="hero">
+            <h1>Hey, Fifi ✨</h1>
+            <div class="stars"><span>⭐</span><span>🌟</span><span>💫</span></div>
+            <p class="sub">I'm not great at this. But here goes nothing.</p>
+            <div class="bio">
+                <p>We met once. I walked up to you <em>(which I never do)</em>. You gave me your contacts. And then — silence. Classic.</p>
+                <p style="margin-top: 6px;">I won't lie — the blue ticks hurt a little. But I mean no harm. Just thought I'd shoot my shot one more time. With a whole webpage. Because apparently I don't do things halfway.</p>
+                <p style="margin-top: 6px;"><strong>P.S.</strong> — I remember you telling me you're studying to be <span class="highlight">our Doctor</span>. That stuck with me. You're going to be great at it.</p>
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <span class="icon">🌙</span>
+                <h4>That Night</h4>
+                <p>I saw you clearer than most people in daylight. That's weird, right?</p>
+            </div>
+            <div class="card medic">
+                <span class="icon">🩺</span>
+                <h4>Our Doctor</h4>
+                <p>Smart <em>and</em> cute? Unfair. But I'm rooting for you.</p>
+            </div>
+            <div class="card">
+                <span class="icon">🤦</span>
+                <h4>My Focus</h4>
+                <p>You made me lose focus. And I wasn't even doing anything important.</p>
+            </div>
+            <div class="card">
+                <span class="icon">🤷</span>
+                <h4>The Point</h4>
+                <p>I don't chase. But I also don't forget. So here we are.</p>
+            </div>
+        </div>
+
+        <div class="surprise">
+            <h2>Tap a Box</h2>
+            <p class="sub">Because I'm too lazy to type it all out. Also, drama.</p>
+            <div class="box-grid">
+                <div class="box" data-box="1">
+                    <span class="gift">🎁</span>
+                    <span class="q">What I felt</span>
+                    <span class="hint">👆</span>
+                </div>
+                <div class="box" data-box="2">
+                    <span class="gift">🎁</span>
+                    <span class="q">What I think</span>
+                    <span class="hint">👆</span>
+                </div>
+                <div class="box" data-box="3">
+                    <span class="gift">🎁</span>
+                    <span class="q">What I want</span>
+                    <span class="hint">👆</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="modal">
+            <div class="modal-box">
+                <button class="modal-close" id="modalClose">&times;</button>
+                <h3 id="modalTitle">Title</h3>
+                <div class="body" id="modalBody">Content</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Made for one person. You.</p>
+            <p style="font-size: 0.75rem; color: #555;">If you're not Fifi, pretend you are. It's more fun.</p>
+            <div class="hearts">💖 💖 💖</div>
+            <div class="sig">From Simon</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.getElementById('progressBar');
+
+            window.addEventListener('scroll', function() {
+                const scroll = document.documentElement.scrollTop || document.body.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                progressBar.style.width = (scroll / height) * 100 + '%';
+            });
+
+            function hearts() {
+                const h = document.createElement('div');
+                h.innerHTML = '💖';
+                h.style.cssText = `
+                    position: fixed; font-size: ${16 + Math.random() * 20}px;
+                    left: ${Math.random() * 100}vw; top: 100vh;
+                    opacity: ${0.1 + Math.random() * 0.2};
+                    z-index: -1; pointer-events: none;
+                    filter: drop-shadow(0 0 6px rgba(255,51,102,0.3));
+                `;
+                document.body.appendChild(h);
+                const anim = h.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 0.3 },
+                    { transform: `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], { duration: 4000 + Math.random() * 3000, easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)' });
+                anim.onfinish = () => h.remove();
+            }
+            setInterval(hearts, 2500);
+            for (let i = 0; i < 8; i++) setTimeout(hearts, i * 300);
+
+            const modal = document.getElementById('modal');
+            const modalClose = document.getElementById('modalClose');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const boxes = document.querySelectorAll('.box');
+
+            const contents = {
+                1: {
+                    title: "What I felt",
+                    body: `I felt like I'd met you before. Which is stupid, because we literally just met.<br><br>
+                    But there was something about you. <span class="highlight">Something electric.</span> And I don't say that. Ever.<br><br>
+                    So either you're magical, or I was just really thirsty that night. <span style="color:#999;">(It's the first one.)</span>`
+                },
+                2: {
+                    title: "What I think",
+                    body: `I think you're probably busy studying to become our Doctor. Meanwhile, I'm here making a whole webpage for someone I met once. <span style="color:#999;">Priorities, right?</span><br><br>
+                    But honestly? <span class="highlight">You seem like someone worth knowing.</span> Even if it's just for one conversation.<br><br>
+                    Also, you have good taste in contacts. Just saying.`
+                },
+                3: {
+                    title: "What I want",
+                    body: `I want to see you again. Just real. No games.<br><br>
+                    <span class="highlight">If you're open to it</span> — a walk? Something chill? I promise I'm more interesting in person than this page makes me seem. <span style="color:#999;">(Okay, that's a lie. But I'm working on it.)</span><br><br>
+                    No pressure. Just putting it out there.`
+                }
+            };
+
+            boxes.forEach(box => {
+                box.addEventListener('click', function() {
+                    const num = this.getAttribute('data-box');
+                    modalTitle.textContent = contents[num].title;
+                    modalBody.innerHTML = contents[num].body;
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    confetti();
+                });
+            });
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+            function confetti() {
+                const colors = ['#ff3366', '#ffcc00', '#9933ff', '#66ddff', '#ff6699'];
+                for (let i = 0; i < 50; i++) {
+                    const c = document.createElement('div');
+                    c.className = 'confetti';
+                    c.style.cssText = `
+                        left: ${Math.random() * 100}vw; top: ${Math.random() * 30}vh;
+                        width: ${6 + Math.random() * 8}px; height: ${6 + Math.random() * 8}px;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        opacity: ${0.6 + Math.random() * 0.4};
+                    `;
+                    document.body.appendChild(c);
+                    let y = parseFloat(c.style.top);
+                    let op = 1;
+                    const fall = () => {
+                        y += 1 + Math.random() * 2;
+                        op -= 0.008;
+                        c.style.top = y + 'px';
+                        c.style.opacity = op;
+                        if (op > 0 && y < window.innerHeight + 50) requestAnimationFrame(fall);
+                        else c.remove();
+                    };
+                    setTimeout(() => requestAnimationFrame(fall), Math.random() * 500);
+                }
+            }
+
+            console.log("=== For Fifi — From Simon ===");
+            console.log("Short. Sarcastic. Hopeful. That's the vibe.");
+        });
+    </script>
+</body>
+</html>
